@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { MobileNav } from "@/components/layout/MobileNav";
 
 const links = [
-  { label: "Partner werden", href: "/partner-werden" },
+  { label: "Partner werden", href: "/apply" },
   { label: "So funktioniert es", href: "/so-funktioniert-es" },
 ];
 

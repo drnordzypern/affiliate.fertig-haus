@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { cleanup, configure, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, configure, render, screen } from "@testing-library/react";
 import ApplyPage from "@/app/apply/page";
 import ReferredApplyPage from "@/app/apply/[code]/page";
 import ReferralPage from "@/app/r/[code]/page";
@@ -22,12 +22,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("with the gates unset the three pages render one heading each and an honest notice, with no request", async () => {
+test("with the gates unset the two pages render one heading each and an honest notice, with no request", async () => {
   render(await ApplyPage({ searchParams: Promise.resolve({}) }));
   expect(screen.getByRole("heading", { level: 1, name: "Bewerbung als Partner" })).toBeTruthy();
-  cleanup();
-  render(await ReferredApplyPage({ params: Promise.resolve({ code: CODE }), searchParams: Promise.resolve({}) }));
-  expect(screen.getByRole("heading", { level: 1, name: "Bewerbung auf Einladung" })).toBeTruthy();
   cleanup();
   render(await ReferralPage({ params: Promise.resolve({ code: CODE }), searchParams: Promise.resolve({}) }));
   expect(screen.getByRole("heading", { level: 1, name: "Weiterleitung zu fertig-haus.net" })).toBeTruthy();
@@ -35,30 +32,13 @@ test("with the gates unset the three pages render one heading each and an honest
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
-test("the two journeys are separate pages with separate gates", async () => {
-  vi.stubEnv("AFFILIATE_PARTNER_APPLICATIONS_ENABLED", "true");
-  render(await ReferralPage({ params: Promise.resolve({ code: CODE }), searchParams: Promise.resolve({}) }));
-  expect(screen.getByText("Diese Seite ist derzeit nicht verfügbar.")).toBeTruthy();
+test("a retired individual recruitment link redirects to the shared /apply form and sends no request", async () => {
+  for (let i = 0; i < 2; i += 1) {
+    await expect(
+      ReferredApplyPage({ params: Promise.resolve({ code: CODE }) }),
+    ).rejects.toMatchObject({ digest: expect.stringContaining("/apply;") });
+  }
   expect(fetchMock).not.toHaveBeenCalled();
-  cleanup();
-  vi.unstubAllEnvs();
-  vi.stubEnv("AFFILIATE_CUSTOMER_REFERRALS_ENABLED", "true");
-  render(await ReferredApplyPage({ params: Promise.resolve({ code: CODE }), searchParams: Promise.resolve({}) }));
-  expect(screen.getByText("Diese Seite ist derzeit nicht verfügbar.")).toBeTruthy();
-  expect(fetchMock).not.toHaveBeenCalled();
-});
-
-test("an open gate hands the landing QR pair to the application context request, server-read, first value only", async () => {
-  vi.stubEnv("AFFILIATE_PARTNER_APPLICATIONS_ENABLED", "true");
-  render(
-    await ReferredApplyPage({
-      params: Promise.resolve({ code: CODE }),
-      searchParams: Promise.resolve({ qr: ["fhqr_public_asset", "second"], v: "2", utm_source: "ignored-here" }),
-    }),
-  );
-  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-  expect(fetchMock.mock.calls[0]![0]).toBe(`/api/applications/referred/${CODE}/context`);
-  expect(JSON.parse(fetchMock.mock.calls[0]![1].body)).toEqual({ qr: "fhqr_public_asset", v: "2" });
 });
 
 test("the old customer form flag no longer opens anything on /r: no form, no product list, no browser request", async () => {

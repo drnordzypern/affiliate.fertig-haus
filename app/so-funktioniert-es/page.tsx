@@ -1,58 +1,44 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { StatusRegion } from "@/components/ui/StatusRegion";
 
 export const metadata: Metadata = {
   title: "So funktioniert es",
   description:
-    "Der geplante Ablauf des Fertig Haus Partnerprogramms – von der Bewerbung bis zur Provisionsinformation.",
+    "Der Ablauf im Fertig Haus Partnerprogramm: Bewerbung, Prüfung, Einladung und Empfehlung.",
 };
 
-const lifecycle = [
+const steps = [
   {
     title: "Bewerbung",
     description:
-      "Interessierte Personen oder Organisationen reichen eine Bewerbung für das Partnerprogramm ein.",
-    status: "future" as const,
+      "Sie bewerben sich über das Online-Formular. Nach dem Absenden sehen Sie eine Bestätigung mit Ihrer Referenz. Mit der Bewerbung entstehen weder ein Zugang noch ein Partnerstatus noch ein Provisionsanspruch.",
   },
   {
-    title: "Prüfung & Freigabe",
+    title: "Prüfung",
     description:
-      "Fertig Haus prüft jede Bewerbung individuell und entscheidet über die Aufnahme.",
-    status: "future" as const,
+      "Wir prüfen Ihre Bewerbung und entscheiden über die Aufnahme. Eine Aufnahme ist nicht zugesichert. Bei Bedarf bitten wir Sie um weitere Angaben.",
   },
   {
-    title: "Sicherer Partnerzugang",
+    title: "Einladung",
     description:
-      "Nach Freigabe erhalten Partner:innen über eine Einladung Zugang zum geschützten Partnerbereich.",
-    status: "future" as const,
+      "Nach einer Freigabe senden wir Ihnen eine Einladung per E-Mail. Bitte prüfen Sie auch Ihren Spam-Ordner. Der Link in der E-Mail bestätigt Ihre E-Mail-Adresse, ist zeitlich befristet und kann nur einmal verwendet werden. Für spätere Anmeldungen fordern Sie einen neuen Anmeldelink an.",
   },
   {
-    title: "Persönlicher Link & QR-Code",
+    title: "Empfehlung",
     description:
-      "Ein individueller Referral-Link sowie ein QR-Code werden für Empfehlungen bereitgestellt.",
-    status: "future" as const,
+      "Im Partnerbereich finden Sie unter „Mein QR-Code“ Ihren persönlichen Empfehlungslink und Ihren QR-Code. Eine Anfrage kann Ihnen nur zugeordnet werden, wenn die interessierte Person über diesen Link oder QR-Code zu fertig-haus.net gelangt und dort eine Anfrage absendet.",
   },
   {
-    title: "Zuordnung von Empfehlungen",
+    title: "Status Ihrer Empfehlungen",
     description:
-      "Über den Link oder QR-Code eingehende Empfehlungen werden der jeweiligen Partnerin bzw. dem Partner zugeordnet.",
-    status: "future" as const,
+      "Sie sehen, wie viele abgesendete Anfragen Ihnen zugeordnet sind und in welchem Stand sie sind. Namen und Kontaktdaten der Interessenten bleiben für Sie verborgen.",
   },
   {
-    title: "Fortschritt der Empfehlung",
+    title: "Vereinbarung und Provisionen",
     description:
-      "Der Bearbeitungsstatus einer Empfehlung ist für die Partnerin bzw. den Partner nachvollziehbar einsehbar.",
-    status: "future" as const,
-  },
-  {
-    title: "Provisionsberechtigung & -auszahlung",
-    description:
-      "Bei Erfüllung der vertraglichen Programmregeln erfolgen Provisionsinformation und -auszahlung gemäß den geltenden Bedingungen.",
-    status: "future" as const,
+      "Unser Team bespricht die Vereinbarung und Ihre Vergütung persönlich mit Ihnen. Eine Provision ist nicht garantiert; maßgeblich sind die vereinbarten Bedingungen. Erfasste Provisionen und ihren Status sehen Sie unter „Meine Provisionen“.",
   },
 ];
 
@@ -63,27 +49,21 @@ export default function SoFunktioniertEsPage() {
         <SectionHeading
           level="h1"
           eyebrow="So funktioniert es"
-          title="Der geplante Ablauf des Partnerprogramms"
-          description="Die folgenden Schritte beschreiben den vorgesehenen Lebenszyklus einer Partnerschaft und einer Empfehlung. Sie beschreiben die künftige Funktionsweise, die noch nicht vollständig umgesetzt ist."
+          title="So läuft eine Partnerschaft ab"
+          description="Von der Bewerbung bis zur Empfehlung: die einzelnen Schritte im Überblick."
         />
-        <StatusRegion tone="warning" className="mt-8 max-w-2xl">
-          Alle unten aufgeführten Schritte sind derzeit{" "}
-          <strong>nicht funktionsfähig</strong>. Diese Seite beschreibt die
-          künftigen Abläufe inhaltlich.
-        </StatusRegion>
       </Section>
 
       <Section tone="muted" className="pt-0 sm:pt-0">
         <h2 className="sr-only">Ablaufschritte</h2>
         <ol className="grid gap-6">
-          {lifecycle.map((item, index) => (
+          {steps.map((item, index) => (
             <li key={item.title}>
               <Card className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
                 <div className="flex items-center gap-4 sm:w-40 sm:shrink-0">
                   <span className="font-semibold text-2xl text-olive-600">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <Badge tone="neutral">Geplant</Badge>
                 </div>
                 <div>
                   <h3 className="text-base font-medium text-charcoal-900">
@@ -102,17 +82,16 @@ export default function SoFunktioniertEsPage() {
       <Section>
         <div className="flex flex-col items-start gap-6">
           <h2 className="font-semibold text-2xl text-charcoal-900">
-            Bereits einsehbar
+            Jetzt bewerben
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-charcoal-500">
-            Sie können sich schon jetzt die geplante Struktur der Bewerbung
-            ansehen; die Absende-Funktion ist derzeit nicht aktiv. Der Zugang
-            zum Partnerportal erfolgt ausschließlich über eine persönliche
-            Einladung.
+            Sie können sich als Partner bewerben. Ihre Bewerbung wird
+            geprüft. Der Zugang zum Partnerportal erfolgt ausschließlich über
+            eine persönliche Einladung.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button href="/partner-werden" variant="primary">
-              Bewerbungsstrecke ansehen
+            <Button href="/apply" variant="primary">
+              Zur Bewerbung
             </Button>
           </div>
         </div>

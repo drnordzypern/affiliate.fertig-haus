@@ -129,7 +129,7 @@ export default function Home() {
               transparenten Provisionsinformationen.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href="/partner-werden" variant="cta">
+              <Button href="/apply" variant="cta">
                 Partner werden
               </Button>
               <Button href="/so-funktioniert-es" variant="onDark">
@@ -137,9 +137,10 @@ export default function Home() {
               </Button>
             </div>
             <p className="text-xs text-white/70">
-              Hinweis: Die Bewerbungsstrecke ist derzeit nicht aktiv. Der
-              Zugang zum Partnerportal erfolgt ausschließlich über eine
-              persönliche Einladung.
+              Hinweis: Sie können sich über das Online-Formular für das
+              Fertig-Haus-Partnerprogramm bewerben. Wir prüfen Ihre Bewerbung
+              und melden uns per E-Mail. Der Zugang zum Partnerportal erfolgt
+              ausschließlich über eine persönliche Einladung.
             </p>
           </div>
 
@@ -279,11 +280,13 @@ export default function Home() {
             Interesse am Fertig Haus Partnerprogramm?
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-charcoal-500">
-            Die Bewerbungsstrecke ist derzeit nicht aktiv. Eine verbindliche
-            Aufnahme, garantierte Provisionen oder eine sofortige
-            Kontoerstellung sind damit nicht verbunden.
+            Sie können sich über das Online-Formular für das
+            Fertig-Haus-Partnerprogramm bewerben. Wir prüfen Ihre Bewerbung und
+            melden uns per E-Mail. Eine verbindliche Aufnahme, garantierte
+            Provisionen oder eine sofortige Kontoerstellung sind damit nicht
+            verbunden.
           </p>
-          <Button href="/partner-werden" variant="cta">
+          <Button href="/apply" variant="cta">
             Bewerbungsstrecke ansehen
           </Button>
         </div>

@@ -32,7 +32,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Button href="/partner-werden" variant="cta" className="ml-2 h-11">
+          <Button href="/apply" variant="cta" className="ml-2 h-11">
             Partner werden
           </Button>
         </nav>

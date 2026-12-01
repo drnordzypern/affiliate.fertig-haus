@@ -181,46 +181,15 @@ test.describe("partner application, direct", () => {
   });
 });
 
-test.describe("partner application, referred (a partner's recruitment link or QR)", () => {
-  const url = `/apply/${seed.recruitment.code}?qr=${seed.recruitment.qr}&v=${seed.recruitment.version}`;
-
-  test("records the sponsor and the scanned QR on the application; no lead, no customer attribution", async () => {
-    const email = unique("referred");
+test.describe("retired individual recruitment link (/apply/<code>)", () => {
+  test("lands on the shared form with no sponsor, no QR attribution and no new records", async () => {
     const before = footprint();
-    const page = await open(url);
+    const page = await open(`/apply/${seed.recruitment.code}?qr=${seed.recruitment.qr}&v=${seed.recruitment.version}`);
     await expect(page.getByRole("form", { name: "Partnerbewerbung" })).toBeVisible();
-    expect(await widgetActions(page)).toEqual(["partner-application-referred"]);
-    // the visitor is never told who invited them
-    await expect(page.locator("body")).not.toContainText(/Sponsor|eingeladen von|Partner-?ID/i);
-    await fillApplication(page, email);
-    await submitApplication(page);
-    await page.getByTestId("application-reference").waitFor();
-
-    expect(applicationRow(email)).toBe(
-      `REFERRED|${seed.partnerId}|t|PUBLIC_PARTNER_RECRUITMENT|PENDING|${seed.consentPolicyVersion}|PRIVATE_REFERRER|Bayern`,
-    );
-    const session = sql(
-      `select "sourceChannel", "landingPagePath", "qrAssetId" is not null from "AttributionSession" where "tenantId"='${seed.tenantId}' and "referralProfileId"='${seed.recruitment.profileId}' order by "createdAt" desc limit 1`,
-    );
-    expect(session).toBe(`QR|/apply/${seed.recruitment.code}|t`);
-    const after = footprint();
-    expect(after.applications).toBe(before.applications + 1);
-    expect(after.leads).toBe(before.leads);
-    expect(after.consentEvidence).toBe(before.consentEvidence);
-    expect(after.commissions).toBe(before.commissions);
-    expect(leadCount(email)).toBe(0);
-    await page.close();
-  });
-
-  test("a link without a QR is a plain referral-link application", async () => {
-    const email = unique("linkonly");
-    const page = await open(`/apply/${seed.recruitment.code}`);
-    await fillApplication(page, email);
-    await submitApplication(page);
-    await page.getByTestId("application-reference").waitFor();
-    expect(applicationRow(email)).toBe(
-      `REFERRED|${seed.partnerId}|f|PUBLIC_PARTNER_RECRUITMENT|PENDING|${seed.consentPolicyVersion}|PRIVATE_REFERRER|Bayern`,
-    );
+    expect(new URL(page.url()).pathname).toBe("/apply");
+    expect(new URL(page.url()).search).toBe("");
+    expect(await widgetActions(page)).toEqual(["partner-application-direct"]);
+    expect(footprint()).toEqual(before);
     await page.close();
   });
 });
@@ -300,9 +269,6 @@ test.describe("the two journeys stay apart, and bad links stay generic", () => {
     const asCustomer = await open(`/r/${seed.recruitment.code}`);
     await expect(asCustomer.getByText(INVALID)).toBeVisible();
     await asCustomer.close();
-    const asRecruit = await open(`/apply/${seed.customerReferral.code}`);
-    await expect(asRecruit.getByText(INVALID)).toBeVisible();
-    await asRecruit.close();
     expect(footprint().leads).toBe(before.leads);
     expect(footprint().applications).toBe(before.applications);
   });
@@ -312,8 +278,6 @@ test.describe("the two journeys stay apart, and bad links stay generic", () => {
       "/r/FH-0000000000000000000000000000",
       `/r/${seed.customerReferral.code}?qr=${seed.customerReferral.qr}&v=2`,
       `/r/${seed.customerReferral.code}?qr=${seed.customerReferral.qr}`,
-      `/apply/${seed.recruitment.code}?qr=not-a-real-qr-id&v=1`,
-      "/apply/short",
     ]) {
       const page = await open(path);
       await expect(page.getByText(INVALID), path).toBeVisible();

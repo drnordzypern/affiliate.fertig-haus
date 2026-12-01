@@ -2,7 +2,6 @@ import { expect, test, vi, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
 import Home from "@/app/page";
 import SoFunktioniertEsPage from "@/app/so-funktioniert-es/page";
-import PartnerWerdenPage from "@/app/partner-werden/page";
 import PortalPage from "@/app/portal/page";
 import InvitationAcceptPage from "@/app/einladung/page";
 
@@ -37,7 +36,6 @@ test("no page reads from or writes to localStorage or sessionStorage", async () 
 
   render(<Home />);
   render(<SoFunktioniertEsPage />);
-  render(<PartnerWerdenPage />);
   render(await PortalPage());
   render(<InvitationAcceptPage />);
 

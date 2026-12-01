@@ -50,12 +50,10 @@ const SERVER_ONLY_SALESCHAIN_FILES = new Set([
   "app/api/partner-invitations/accept/route.ts",
   "app/api/partner-sessions/logout/route.ts",
   // Public journeys (partner application, customer referral): the BFF handlers
-  // and their six thin route adapters.
+  // and their four thin route adapters.
   "lib/public-journeys/handlers.ts",
   "app/api/applications/direct/context/route.ts",
   "app/api/applications/direct/route.ts",
-  "app/api/applications/referred/[code]/context/route.ts",
-  "app/api/applications/referred/[code]/route.ts",
   "app/api/referrals/[code]/context/route.ts",
   "app/api/referrals/[code]/leads/route.ts",
 ]);

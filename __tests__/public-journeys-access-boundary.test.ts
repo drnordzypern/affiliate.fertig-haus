@@ -7,8 +7,6 @@ import { recordSuccess } from "@/lib/site-access/rate-limit";
 
 import { POST as directContext } from "@/app/api/applications/direct/context/route";
 import { POST as directSubmit } from "@/app/api/applications/direct/route";
-import { POST as referredContext } from "@/app/api/applications/referred/[code]/context/route";
-import { POST as referredSubmit } from "@/app/api/applications/referred/[code]/route";
 import { POST as referralContext } from "@/app/api/referrals/[code]/context/route";
 import { POST as referralSubmit } from "@/app/api/referrals/[code]/leads/route";
 
@@ -37,8 +35,6 @@ const paths = [
   `/r/${CODE}?qr=fhqr_public_asset&v=1&utm_source=newsletter`,
   "/api/applications/direct/context",
   "/api/applications/direct",
-  `/api/applications/referred/${CODE}/context`,
-  `/api/applications/referred/${CODE}`,
   `/api/referrals/${CODE}/context`,
   `/api/referrals/${CODE}/leads`,
 ];
@@ -79,7 +75,7 @@ describe("route adapters with the feature flags unset", () => {
     });
   const params = { params: Promise.resolve({ code: CODE }) };
 
-  test("all six answer 404 and never call SalesChain", async () => {
+  test("all four answer 404 and never call SalesChain", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("SALESCHAIN_API_BASE_URL", "https://api.saleschain.example");
     const fetchMock = vi.fn();
@@ -87,12 +83,10 @@ describe("route adapters with the feature flags unset", () => {
     const responses = await Promise.all([
       directContext(post("/api/applications/direct/context")),
       directSubmit(post("/api/applications/direct")),
-      referredContext(post("/x"), params),
-      referredSubmit(post("/x"), params),
       referralContext(post("/x"), params),
       referralSubmit(post("/x"), params),
     ]);
-    expect(responses.map((response) => response.status)).toEqual([404, 404, 404, 404, 404, 404]);
+    expect(responses.map((response) => response.status)).toEqual([404, 404, 404, 404]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

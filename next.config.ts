@@ -42,6 +42,10 @@ const nextConfig: NextConfig = {
       { source: "/.well-known/apple-app-site-association", destination: "/api/app-links/apple-association" },
     ];
   },
+  // The old static preview page is gone; saved links and bookmarks go to the working application. Temporary (307), query kept.
+  async redirects() {
+    return [{ source: "/partner-werden", destination: "/apply", permanent: false }];
+  },
   async headers() {
     return [
       {

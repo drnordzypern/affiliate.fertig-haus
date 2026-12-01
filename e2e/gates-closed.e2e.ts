@@ -34,12 +34,10 @@ test("with the gates unset every BFF route answers 404, a valid-looking submissi
   const responses = await Promise.all([
     post("/api/applications/direct/context", {}),
     post("/api/applications/direct", { name: "x" }),
-    post(`/api/applications/referred/${seed.recruitment.code}/context`, {}),
-    post(`/api/applications/referred/${seed.recruitment.code}`, {}),
     post(`/api/referrals/${seed.customerReferral.code}/context`, {}),
     post(`/api/referrals/${seed.customerReferral.code}/leads`, {}),
   ]);
-  expect(responses.map((response) => response.status())).toEqual([404, 404, 404, 404, 404, 404]);
+  expect(responses.map((response) => response.status())).toEqual([404, 404, 404, 404]);
   expect(footprint()).toEqual(before);
   await context.close();
 });
