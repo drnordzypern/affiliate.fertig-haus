@@ -111,7 +111,7 @@ export default function SoFunktioniertEsPage() {
             Einladung.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button href="/partner-werden" variant="primary">
+            <Button href="/apply" variant="primary">
               Bewerbungsstrecke ansehen
             </Button>
           </div>
